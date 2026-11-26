@@ -21,7 +21,7 @@
   <main>
     <div class="contenedor">
       <h1>Política de privacidad</h1>
-      <p class="bajada">Última actualización: 5 de octubre de 2026</p>
+      <p class="bajada">Última actualización: 26 de noviembre de 2026</p>
 
       <h2 id="responsable">1. Quién es el responsable</h2>
       <p>
@@ -43,7 +43,9 @@
         <li><strong>Número de teléfono</strong> del usuario, solo para verificar que el mensaje viene del número autorizado.</li>
         <li><strong>Texto de los mensajes</strong> que el usuario le envía al bot.</li>
         <li><strong>Mensajes de audio</strong>, que se convierten a texto.</li>
-        <li><strong>Movimientos registrados</strong>: fecha, tipo (ingreso o gasto), monto, medio de pago, descripción, mensaje original (texto o transcripción del audio) e identificador del mensaje de WhatsApp.</li>
+        <li><strong>Movimientos registrados</strong>: fecha, tipo (ingreso o gasto), monto, medio de pago, descripción, mensaje original (texto o transcripción del audio), identificador del mensaje de WhatsApp, el proyecto al que pertenece (si el usuario lo indica) y, si es un gasto fijo, a cuál corresponde.</li>
+        <li><strong>Proyectos</strong>: nombre, alias y estado (activo o cerrado) de los proyectos del usuario (por ejemplo, una obra o un viaje), guardados en una hoja de la misma planilla.</li>
+        <li><strong>Gastos fijos</strong>: nombre, alias, frecuencia, día de vencimiento y estado (activo o de baja) de las cuentas y servicios que el usuario paga regularmente (por ejemplo, la luz o el alquiler), guardados en otra hoja de la misma planilla.</li>
       </ul>
       <p>Estos datos se usan solo para dos fines: registrar los movimientos en la planilla del usuario y confirmarle por WhatsApp lo que se anotó, y responder las consultas que el propio usuario hace sobre sus movimientos (por ejemplo, cuánto gastó en un mes).</p>
       <p>
@@ -57,9 +59,9 @@
       <h2 id="servicios">4. Qué servicios intervienen</h2>
       <ul>
         <li><strong>WhatsApp (Meta):</strong> recibe y envía los mensajes a través de la API oficial de WhatsApp Business, incluidas las confirmaciones y las respuestas a las consultas. <a href="https://www.whatsapp.com/legal/privacy-policy">Política de privacidad de WhatsApp</a>.</li>
-        <li><strong>Anthropic:</strong> su modelo de inteligencia artificial interpreta el texto del mensaje: extrae los datos de un movimiento o convierte una consulta en un filtro. Recibe solo el mensaje del usuario, nunca los movimientos guardados en la planilla. <a href="https://www.anthropic.com/legal/privacy">Política de privacidad de Anthropic</a>.</li>
+        <li><strong>Anthropic:</strong> su modelo de inteligencia artificial interpreta el texto del mensaje: extrae los datos de un movimiento o convierte una consulta en un filtro. Recibe el mensaje del usuario y, solo cuando hace falta reconocer a qué proyecto o a qué gasto fijo corresponde, la lista de nombres y alias de sus proyectos o de sus gastos fijos activos. Nunca recibe los movimientos guardados en la planilla ni sus montos. <a href="https://www.anthropic.com/legal/privacy">Política de privacidad de Anthropic</a>.</li>
         <li><strong>OpenAI:</strong> transcribe los mensajes de audio a texto. <a href="https://openai.com/policies/privacy-policy/">Política de privacidad de OpenAI</a>.</li>
-        <li><strong>Google Sheets:</strong> guarda los movimientos en una planilla del usuario. <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</li>
+        <li><strong>Google Sheets:</strong> guarda los movimientos, los proyectos y los gastos fijos en una planilla del usuario. <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</li>
         <li><strong>Google Cloud:</strong> aloja el servidor del bot. <a href="https://cloud.google.com/terms/cloud-privacy-notice">Aviso de privacidad de Google Cloud</a>.</li>
       </ul>
       <p>
@@ -71,7 +73,11 @@
       <p>
         La planilla es una Google Sheet que está en el Google Drive del propio usuario.
         El bot accede únicamente a esa planilla mediante una cuenta de servicio de Google
-        con permiso de editor, y no tiene acceso al resto del Drive. El usuario puede
+        con permiso de editor, y no tiene acceso al resto del Drive. Dentro de la planilla,
+        escribe los movimientos; en la hoja "Proyectos", agrega los proyectos nuevos que el
+        usuario confirma y reabre los cerrados cuando el usuario lo pide; y en la hoja
+        "Gastos fijos", agrega, modifica o da de baja los gastos fijos cuando el usuario lo
+        pide. El usuario puede
         quitarle el acceso en cualquier momento dejando de compartir la planilla con
         esa cuenta.
       </p>
@@ -79,7 +85,10 @@
       <h2 id="conservacion">6. Cuánto tiempo se guardan los datos</h2>
       <ul>
         <li><strong>Movimientos y mensaje original</strong> (texto o transcripción del audio): se guardan en la planilla mientras se use el bot. El usuario puede borrarlos cuando quiera desde la planilla.</li>
-        <li><strong>Mensajes incompletos:</strong> si a un mensaje le falta un dato, ese mensaje y la pregunta del bot se guardan temporalmente en una hoja oculta de la misma planilla, para poder completarlo con la respuesta del usuario. Dejan de usarse a los 10 minutos y se eliminan al procesar el siguiente mensaje del usuario que llegue después de ese plazo. Antes de eso se eliminan si el movimiento se completa, si se registra un movimiento nuevo, si se reemplazan por otra pregunta o si el usuario escribe “cancelar”.</li>
+        <li><strong>Proyectos</strong> (nombre, alias y estado): se guardan en la hoja "Proyectos" de la planilla mientras se use el bot. El usuario puede editarlos o borrarlos cuando quiera desde ahí.</li>
+        <li><strong>Gastos fijos</strong> (nombre, alias, frecuencia, día de vencimiento y estado): se guardan en la hoja "Gastos fijos" de la planilla mientras se use el bot. Darlos de baja por WhatsApp no borra sus datos; el usuario puede editarlos o borrarlos cuando quiera desde la planilla.</li>
+        <li><strong>Mensajes incompletos:</strong> si a un mensaje le falta un dato o hay que confirmar a qué proyecto pertenece, ese mensaje, la pregunta del bot y el proyecto mencionado se guardan temporalmente en una hoja oculta de la misma planilla, para poder completarlo con la respuesta del usuario. Dejan de usarse a los 10 minutos y se eliminan al procesar el siguiente mensaje del usuario que llegue después de ese plazo. Antes de eso se eliminan si el movimiento se completa, si se registra un movimiento nuevo, si se reemplazan por otra pregunta, si el usuario escribe “cancelar” o si responde que no lo anote.</li>
+        <li><strong>Identificadores de comandos:</strong> la misma hoja oculta guarda el identificador de WhatsApp del último “borrar último” y el de la última alta, modificación o baja de un gasto fijo, para no repetirlos si WhatsApp reenvía el mensaje. Cada uno se reemplaza con el siguiente.</li>
         <li><strong>Audios:</strong> no se guardan. Se transcriben y se descartan en el momento.</li>
         <li><strong>Servidor:</strong> no guarda copias propias de los mensajes.</li>
         <li><strong>Registros técnicos (logs) de Google Cloud:</strong> contienen solo datos técnicos (tipo de mensaje, identificador y si se procesó correctamente), sin el contenido de los mensajes. Se eliminan automáticamente a los 30 días.</li>
@@ -91,6 +100,8 @@
         <p>Para eliminar los datos asociados al Bot de Finanzas:</p>
         <ul>
           <li><strong>Movimientos registrados:</strong> borrá las filas que quieras, o la planilla completa, directamente en Google Sheets.</li>
+          <li><strong>Proyectos:</strong> borrá los proyectos o los alias que quieras directamente en la hoja “Proyectos” de la planilla.</li>
+          <li><strong>Gastos fijos:</strong> borrá los que quieras directamente en la hoja “Gastos fijos” de la planilla.</li>
           <li><strong>Acceso del bot:</strong> en Google Sheets, tocá “Compartir” y quitá a la cuenta de servicio del bot. Desde ese momento, el bot ya no puede leer ni escribir la planilla.</li>
           <li><strong>Solicitud por email:</strong> escribí a <a href="mailto:kevintaylor5818@gmail.com?subject=Eliminaci%C3%B3n%20de%20datos%20-%20Bot%20de%20Finanzas">kevintaylor5818@gmail.com</a> con el asunto “Eliminación de datos – Bot de Finanzas” e indicá el número de teléfono desde el que escribiste. Los datos se eliminan y se confirma la eliminación por email dentro de los 30 días.</li>
         </ul>
