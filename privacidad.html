@@ -21,7 +21,7 @@
   <main>
     <div class="contenedor">
       <h1>Política de privacidad</h1>
-      <p class="bajada">Última actualización: 26 de noviembre de 2026</p>
+      <p class="bajada">Última actualización: 28 de noviembre de 2026</p>
 
       <h2 id="responsable">1. Quién es el responsable</h2>
       <p>
@@ -43,7 +43,8 @@
         <li><strong>Número de teléfono</strong> del usuario, solo para verificar que el mensaje viene del número autorizado.</li>
         <li><strong>Texto de los mensajes</strong> que el usuario le envía al bot.</li>
         <li><strong>Mensajes de audio</strong>, que se convierten a texto.</li>
-        <li><strong>Movimientos registrados</strong>: fecha, tipo (ingreso o gasto), monto, medio de pago, descripción, mensaje original (texto o transcripción del audio), identificador del mensaje de WhatsApp, el proyecto al que pertenece (si el usuario lo indica) y, si es un gasto fijo, a cuál corresponde.</li>
+        <li><strong>Fotos y PDFs de comprobantes de pago</strong> (tickets, facturas, comprobantes de transferencia, recibos) que el usuario le envía al bot, con el comentario que los acompañe. De cada documento se extraen solo el tipo de documento, el monto, la fecha, el comercio o la otra parte (por ejemplo, a quién se le hizo una transferencia), el medio de pago y la cantidad de cuotas.</li>
+        <li><strong>Movimientos registrados</strong>: fecha, tipo (ingreso o gasto), monto, medio de pago, descripción, mensaje original (texto, transcripción del audio o, si vino de una foto o un PDF, el tipo de documento y su comentario), identificador del mensaje de WhatsApp, el proyecto al que pertenece (si el usuario lo indica) y, si es un gasto fijo, a cuál corresponde. Cuando el movimiento viene de un documento, la descripción puede incluir el nombre de otra persona o comercio (por ejemplo, “Transferencia a [nombre]”).</li>
         <li><strong>Proyectos</strong>: nombre, alias y estado (activo o cerrado) de los proyectos del usuario (por ejemplo, una obra o un viaje), guardados en una hoja de la misma planilla.</li>
         <li><strong>Gastos fijos</strong>: nombre, alias, frecuencia, día de vencimiento y estado (activo o de baja) de las cuentas y servicios que el usuario paga regularmente (por ejemplo, la luz o el alquiler), guardados en otra hoja de la misma planilla.</li>
       </ul>
@@ -55,11 +56,25 @@
         de los movimientos) se le envía al usuario por WhatsApp. Las consultas no modifican
         la planilla.
       </p>
+      <p>
+        Con los documentos, el bot usa además el nombre del titular (el del usuario), que está
+        configurado en su servidor, para saber si una transferencia la envió o la recibió el
+        usuario; si no queda claro, le pregunta. Y para avisar si un movimiento podría estar
+        repetido, lee la planilla en su propio servidor, también sin enviar los movimientos a
+        ningún servicio de inteligencia artificial.
+      </p>
+      <p>
+        Las fotos y los PDFs <strong>no se guardan en ningún lado</strong>: se procesan en
+        memoria y se descartan apenas se leen. En la planilla solo quedan los datos del
+        movimiento, y nunca se guardan CBU, CVU, alias bancarios, números de tarjeta (ni sus
+        últimos dígitos), DNI, CUIT, CAE ni códigos de operación, aunque aparezcan en el
+        documento.
+      </p>
 
       <h2 id="servicios">4. Qué servicios intervienen</h2>
       <ul>
-        <li><strong>WhatsApp (Meta):</strong> recibe y envía los mensajes a través de la API oficial de WhatsApp Business, incluidas las confirmaciones y las respuestas a las consultas. <a href="https://www.whatsapp.com/legal/privacy-policy">Política de privacidad de WhatsApp</a>.</li>
-        <li><strong>Anthropic:</strong> su modelo de inteligencia artificial interpreta el texto del mensaje: extrae los datos de un movimiento o convierte una consulta en un filtro. Recibe el mensaje del usuario y, solo cuando hace falta reconocer a qué proyecto o a qué gasto fijo corresponde, la lista de nombres y alias de sus proyectos o de sus gastos fijos activos. Nunca recibe los movimientos guardados en la planilla ni sus montos. <a href="https://www.anthropic.com/legal/privacy">Política de privacidad de Anthropic</a>.</li>
+        <li><strong>WhatsApp (Meta):</strong> recibe y envía los mensajes a través de la API oficial de WhatsApp Business, incluidas las fotos y los PDFs que manda el usuario, las confirmaciones y las respuestas a las consultas. <a href="https://www.whatsapp.com/legal/privacy-policy">Política de privacidad de WhatsApp</a>.</li>
+        <li><strong>Anthropic:</strong> su modelo de inteligencia artificial interpreta el texto del mensaje: extrae los datos de un movimiento o convierte una consulta en un filtro. Recibe el mensaje del usuario y, solo cuando hace falta reconocer a qué proyecto o a qué gasto fijo corresponde, la lista de nombres y alias de sus proyectos o de sus gastos fijos activos. También lee las fotos y los PDFs de comprobantes: recibe el documento completo, con todos los datos que muestre (por ejemplo, CBU, DNI, números de tarjeta o nombres de otras personas), para extraer los datos del movimiento. Nunca recibe los movimientos guardados en la planilla ni sus montos. <a href="https://www.anthropic.com/legal/privacy">Política de privacidad de Anthropic</a>.</li>
         <li><strong>OpenAI:</strong> transcribe los mensajes de audio a texto. <a href="https://openai.com/policies/privacy-policy/">Política de privacidad de OpenAI</a>.</li>
         <li><strong>Google Sheets:</strong> guarda los movimientos, los proyectos y los gastos fijos en una planilla del usuario. <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>.</li>
         <li><strong>Google Cloud:</strong> aloja el servidor del bot. <a href="https://cloud.google.com/terms/cloud-privacy-notice">Aviso de privacidad de Google Cloud</a>.</li>
@@ -87,9 +102,10 @@
         <li><strong>Movimientos y mensaje original</strong> (texto o transcripción del audio): se guardan en la planilla mientras se use el bot. El usuario puede borrarlos cuando quiera desde la planilla.</li>
         <li><strong>Proyectos</strong> (nombre, alias y estado): se guardan en la hoja "Proyectos" de la planilla mientras se use el bot. El usuario puede editarlos o borrarlos cuando quiera desde ahí.</li>
         <li><strong>Gastos fijos</strong> (nombre, alias, frecuencia, día de vencimiento y estado): se guardan en la hoja "Gastos fijos" de la planilla mientras se use el bot. Darlos de baja por WhatsApp no borra sus datos; el usuario puede editarlos o borrarlos cuando quiera desde la planilla.</li>
-        <li><strong>Mensajes incompletos:</strong> si a un mensaje le falta un dato o hay que confirmar a qué proyecto pertenece, ese mensaje, la pregunta del bot y el proyecto mencionado se guardan temporalmente en una hoja oculta de la misma planilla, para poder completarlo con la respuesta del usuario. Dejan de usarse a los 10 minutos y se eliminan al procesar el siguiente mensaje del usuario que llegue después de ese plazo. Antes de eso se eliminan si el movimiento se completa, si se registra un movimiento nuevo, si se reemplazan por otra pregunta, si el usuario escribe “cancelar” o si responde que no lo anote.</li>
+        <li><strong>Mensajes incompletos:</strong> si a un mensaje le falta un dato o hay que confirmar a qué proyecto pertenece, ese mensaje, la pregunta del bot y el proyecto mencionado se guardan temporalmente en una hoja oculta de la misma planilla, para poder completarlo con la respuesta del usuario. Lo mismo pasa cuando el bot hace una pregunta sobre una foto o un PDF (por ejemplo, si una transferencia se envió o se recibió, o si una factura ya se pagó): lo que leyó del documento (los datos del movimiento y los nombres de las personas o comercios que figuran en él; nunca el documento ni los datos que no se guardan en la planilla) queda en esa hoja hasta 10 minutos, igual que las demás preguntas pendientes. Dejan de usarse a los 10 minutos y se eliminan al procesar el siguiente mensaje del usuario que llegue después de ese plazo. Antes de eso se eliminan si el movimiento se completa, si se registra un movimiento nuevo, si se reemplazan por otra pregunta, si el usuario escribe “cancelar” o si responde que no lo anote.</li>
         <li><strong>Identificadores de comandos:</strong> la misma hoja oculta guarda el identificador de WhatsApp del último “borrar último” y el de la última alta, modificación o baja de un gasto fijo, para no repetirlos si WhatsApp reenvía el mensaje. Cada uno se reemplaza con el siguiente.</li>
         <li><strong>Audios:</strong> no se guardan. Se transcriben y se descartan en el momento.</li>
+        <li><strong>Fotos y PDFs:</strong> no se guardan. Se leen en memoria y se descartan en el momento.</li>
         <li><strong>Servidor:</strong> no guarda copias propias de los mensajes.</li>
         <li><strong>Registros técnicos (logs) de Google Cloud:</strong> contienen solo datos técnicos (tipo de mensaje, identificador y si se procesó correctamente), sin el contenido de los mensajes. Se eliminan automáticamente a los 30 días.</li>
         <li><strong>Meta (WhatsApp), Anthropic y OpenAI</strong> procesan los datos según sus propias políticas, enlazadas en la sección 4, y pueden conservarlos por un tiempo limitado.</li>
